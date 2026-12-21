@@ -1,90 +1,130 @@
 <!doctype html>
-<html>
- <head>
-  <title>Calk:magin - Calcolatrice a nastro by Imaginweb</title>
-  <meta name="Generator" content="Vim 7.4 (Vi IMproved editor; http://www.vim.org/)">
-  <meta name="Author" content="Giuseppe Guida - imaginweb">
-  <meta name="Copyright" content="Copyright (C) settembre, 2007-2017 ">
-  <meta name="viewport" content="initial-scale = 1.0, maximum-scale = 1.0, user-scalable = no, width = device-width">
-  <link rev="made" href="mailto:info@imaginweb.it">
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" type="text/css" href="css/calk.css">
- </head>
- <body onload="document.forms['campo'].numero.focus()" onmouseover="document.forms['campo'].numero.focus()">
-	 <div id="calcolatrice">
-		 <img id="help_calk" src="images/calkmagin_help.png" alt="help" onclick="helpp();">
-		 <div id="intestazione">
-			 <img src="images/logo.png" alt="logo"><img src="images/stemmaImagin.gif" alt="Imaginweb">
-		 </div>
-		 <div id="menu">
-			<a href="" id="menu1" onclick="menu(this.id);return false;" style="border: 1px solid transparent; background-color: transparent;">normale</a>
-			<a href="" id="menu2" onclick="menu(this.id);return false;">scientifica</a>
-			<a href="" id="menu3" onclick="menu(this.id);return false;">espress</a>
-			<a href="" id="menu4" onclick="menu(this.id);return false;">listato</a>
-		 </div>
-		 <div id="nastro" oncontextmenu="savetextasfile();">---------------------<br>
-		 </div>
-		 <div id="risultato">
-			 <form name="calcolatrice">
-				 <input type="hidden" name="operatore" value="">
-				 <input type="hidden" name="precedente" value="0">
-				 <input type="hidden" name="tipocalc" value="menu1">
-				 <input type="text" name="risultato" value="" class="risultato" onfocus="document.forms['campo'].numero.focus()">
-				 <input type="text" name="conta" size="3" value="[00]" class="contatore">
-			 </form>
-		 </div>
-		 <div id="calce">
-			 <form name="campo" onsubmit="return false">
-				 <input type="text" name="numero" class="numero" value="" size="20" onkeypress="return verifica_num(event,this.value)" onmouseover="this.title=migliaia(this.value)">
-				 <input type="button" name="canc" value="c" onclick="an()" title="cancella il nastro" class="canc">
-			 </form>
-			 <textarea id="listato" name="listato" style="display:none;"></textarea>
-		 </div>
-		<table id="tastierino" border=1 style="display:none;">
-			<tr id="espress">
-				<td><input id="par_a" type="button" value="(" onClick="aggiungi('(')"></td>
-				<td><input id="par_c" type="button" value=")" onClick="aggiungi(')')"></td>
-				<td><input id="elev" type="button" value="^" onClick="aggiungi('^')"></td>
-				<td><input id="resto" type="button" value="%" onClick="aggiungi('%')"></td>
-			</tr>
-			<tr>
-				<td><input id="canc" type="button" value="C" onclick="an()"></td>
-				<td><input id="back" type="button" value="&laquo;" onClick="rm()"></td>
-				<td><input id="piumeno" type="button" value="&plusmn;" onClick="aggiungi('i')"></td>
-				<td><input id="diviso" type="button" value="/" onClick="aggiungi('/')"></td>
-			</tr>
-			<tr>
-				<td><input id="tast7" type="button" value="7" onClick="aggiungi('7')"></td>
-				<td><input id="tast8" type="button" value="8" onClick="aggiungi('8')"></td>
-				<td><input id="tast9" type="button" value="9" onClick="aggiungi('9')"></td>
-				<td><input id="per" type="button" value="*" onClick="aggiungi('*')"></td>
-			</tr>
-			<tr>
-				<td><input id="tast4" type="button" value="4" onClick="aggiungi('4')"></td> 
-				<td><input id="tast5" type="button" value="5" onClick="aggiungi('5')"></td> 
-				<td><input id="tast6" type="button" value="6" onClick="aggiungi('6')"></td>
-				<td><input id="meno" type="button" value="&ndash;" onClick="aggiungi('-')"></td>
-			</tr>
-			<tr>  
-				<td><input id="tast1" type="button" value="1" onClick="aggiungi('1')"></td>
-				<td><input id="tast2" type="button" value="2" onClick="aggiungi('2')"></td> 
-				<td><input id="tast3" type="button" value="3" onClick="aggiungi('3')"></td>
-				<td><input id="piu" type="button" value="+" onClick="aggiungi('+')"></td>
-			</tr>
-			<tr> 
-				<td><input id="tast0" type="button" value="0" onClick="aggiungi('0')"></td>
-				<td><input id="point" type="button" value="." onClick="aggiungi('.')"></td>
-				<td colspan="2"><input id="enter" type="button" value="=" onClick="aggiungi('=')"></td>
-			</tr>
-			</table> 
-	 </div>
- </body>
-  <script>
-	if( /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(navigator.userAgent.toLowerCase()) ) {
-		document.write('<script type="text/javascript" src="script/m.calk.js"><\/script>');
-	} else {
-		document.write('<script type="text/javascript" src="script/calk.js"><\/script>');
-	};
-  </script>
-  <script> menu("menu1"); </script>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21678D">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="author" content="Giuseppe Guida - Imaginweb">
+  <meta name="description" content="Calk:Magin, calcolatrice a nastro con quattro modalità operative.">
+  <title>Calk:Magin 2.1.1 – Calcolatrice a nastro</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/calk.css">
+  <script defer src="script/engine.js"></script>
+  <script defer src="script/calk.js"></script>
+  <script defer src="script/pwa.js"></script>
+</head>
+<body>
+  <main class="calculator" aria-label="Calk:Magin">
+    <header class="header">
+      <div class="brand">
+        <img src="images/logo.png" width="118" height="30" alt="Calk:Magin">
+        <img class="crest" src="images/stemmaImagin.gif" width="30" height="28" alt="Imaginweb">
+        <span class="version">2.1.1</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="settings-open" aria-label="Impostazioni" title="Impostazioni">⚙</button>
+        <button type="button" class="icon-btn" id="help-open" aria-label="Guida" title="Guida (H)">?</button>
+      </div>
+    </header>
+    <nav class="modes" aria-label="Modalità di calcolo">
+      <button data-mode="normal" aria-pressed="true" title="Normale (N)">Normale</button>
+      <button data-mode="scientific" aria-pressed="false" title="Scientifica (S)">Scientifica</button>
+      <button data-mode="expression" aria-pressed="false" title="Espress (E)">Espress</button>
+      <button data-mode="list" aria-pressed="false" title="Listato (L)">Listato</button>
+    </nav>
+    <div class="workspace">
+      <section class="tape-panel" aria-label="Nastro di calcolo">
+        <div class="tape-heading">
+          <h1>Nastro di calcolo</h1>
+          <button type="button" id="copy-tape" title="Copia l'intero nastro">Copia nastro</button>
+        </div>
+        <div id="nastro" class="tape" tabindex="0" aria-label="Operazioni registrate"></div>
+        <div class="tape-actions">
+          <button id="export-txt" title="Scarica file di testo">TXT</button>
+          <button id="export-csv" title="Scarica file CSV">CSV</button>
+          <button id="print-tape">Stampa</button>
+        </div>
+      </section>
+      <section class="controls" aria-label="Immissione e tastierino">
+        <div class="total-panel">
+          <div class="total-top"><span id="total-label">Totale</span><span id="count" title="Numero di operazioni">[00]</span></div>
+          <div class="total-line">
+            <output id="result" aria-live="polite">0</output>
+            <button type="button" id="copy-result" title="Copia il totale" aria-label="Copia il totale">Copia</button>
+          </div>
+          <div class="mobile-entry" id="mobile-entry" aria-live="polite"><span id="mobile-pending"></span><output id="mobile-value"></output></div>
+        </div>
+        <div class="entry-wrap">
+          <label for="entry">Immissione <span id="pending" class="pending"></span></label>
+          <input id="entry" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="700" placeholder="0" aria-describedby="status">
+        </div>
+        <form id="note-form" class="note-form" hidden>
+          <label for="note">Nota (Listato)</label>
+          <div class="note-fields"><input id="note" type="text" maxlength="500" placeholder="Es. Materiale" autocomplete="off"><button type="submit">Aggiungi</button></div>
+        </form>
+        <div id="keypad" class="keypad" aria-label="Tastierino">
+          <div class="extra-keys" id="extra-keys" hidden>
+            <button data-key="(">(</button><button data-key=")">)</button><button data-key="^" aria-label="Potenza">^</button><button data-key="%" aria-label="Resto">%</button>
+          </div>
+          <button data-key="clear" class="clear" title="Cancella il nastro" aria-label="Cancella nastro">C</button>
+          <button data-key="back" aria-label="Cancella ultima cifra">⌫</button>
+          <button data-key="sign" aria-label="Cambia segno">±</button>
+          <button data-key="/" class="operator" aria-label="Diviso">÷</button>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="*" class="operator" aria-label="Moltiplicato">×</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="-" class="operator" aria-label="Meno">−</button>
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="+" class="operator" aria-label="Più">+</button>
+          <button data-key="0">0</button><button data-key="." id="decimal" aria-label="Separatore decimale">,</button><button data-key="00">00</button><button data-key="=" class="equals" aria-label="Uguale">=</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <footer><span>Imaginweb · GPL v3</span><span id="storage-status">Salvataggio locale attivo</span></footer>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-heading"><h2>Impostazioni</h2><button aria-label="Chiudi impostazioni" value="close">×</button></div>
+      <label for="format">Formato numerico</label>
+      <select id="format"><option value="it">Italiano – 1.234,56</option><option value="international">Internazionale – 1,234.56</option><option value="original">Originale – 1'234.56</option></select>
+      <label for="decimals">Decimali dei numeri</label>
+      <select id="decimals"><option value="auto">Automatici (cifre immesse)</option><option value="0">0</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select>
+      <label class="check"><input id="grouping" type="checkbox" checked> Mostra separatore delle migliaia</label>
+      <label class="check"><input id="autosave" type="checkbox" checked> Conserva nastro e calcolo sul dispositivo</label>
+      <p class="settings-note">I decimali sono di visualizzazione; l’accumulatore conserva fino a 5 decimali. I dati restano nel browser.</p>
+      <section class="pwa-settings" aria-label="Applicazione">
+        <h3>Applicazione PWA</h3>
+        <p id="pwa-status" role="status">Verifica disponibilità…</p>
+        <button type="button" id="pwa-install" hidden>Installa Calk:Magin</button>
+        <button type="button" id="pwa-update" hidden>Aggiorna applicazione</button>
+        <p id="pwa-action-status" role="status"></p>
+      </section>
+      <button class="primary" value="close">Chiudi</button>
+    </form>
+  </dialog>
+  <dialog id="help">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-heading"><h2>Guida</h2><button aria-label="Chiudi guida" value="close">×</button></div>
+      <dl>
+        <dt>Normale (N)</dt><dd>Registra ogni operando quando premi l'operatore. Esegue le operazioni in sequenza.</dd>
+        <dt>Scientifica (S)</dt><dd>Raggruppa × e ÷ sulla stessa riga, con precedenza su + e −.</dd>
+        <dt>Espress (E)</dt><dd>Scrivi una formula completa e premi =. Usa parentesi, ^ per potenze e % per il resto.</dd>
+        <dt>Listato (L)</dt><dd>Scrivi una nota e premi Aggiungi o Invio; sarà associata alla riga successiva.</dd>
+      </dl>
+      <p>Usa i tasti fisici o il tastierino; Invio equivale a =, I cambia segno, H apre questa guida. Un operatore senza numero ripete l'operando precedente; dopo = riprende il totale.</p>
+      <p>Doppio clic o doppio tocco su un numero per riutilizzarlo; è anche possibile selezionare il testo del nastro e copiarlo normalmente. Il pulsante C cancella tutto il calcolo.</p>
+      <p>Copia il nastro o il totale, esporta TXT/CSV oppure stampa. La virgola e il punto digitati valgono come separatori decimali. Il raggruppamento delle migliaia compare automaticamente; durante la digitazione sono visibili tutte le cifre immesse.</p>
+      <button class="primary" value="close">Chiudi</button>
+    </form>
+  </dialog>
+  <dialog id="copy-fallback">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-heading"><h2>Copia manuale</h2><button aria-label="Chiudi" value="close">×</button></div>
+      <p>Il browser non ha consentito la copia automatica. Seleziona e copia il testo qui sotto.</p>
+      <textarea id="copy-text" readonly rows="7"></textarea>
+      <button class="primary" value="close">Chiudi</button>
+    </form>
+  </dialog>
+</body>
 </html>
